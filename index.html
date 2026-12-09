@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>學習小天地</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="學習小天地">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fff8ec">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<style>
+  :root { --bg: #fff8ec; --ink: #2b2b2b; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+             max(32px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+    -webkit-user-select: none; user-select: none;
+  }
+  main { max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 34px; margin: 8px 0 20px; text-align: center; letter-spacing: 2px; }
+  section { margin: 0 0 28px; }
+  h2 {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin: 0 0 12px; padding: 6px 18px; border-radius: 999px;
+    color: #fff; font-size: 24px; background: var(--c);
+  }
+  h2 ruby rt { font-size: 13px; letter-spacing: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+  a.card {
+    display: flex; align-items: center; gap: 14px; min-height: 92px;
+    padding: 14px 18px; border-radius: 22px; text-decoration: none; color: inherit;
+    background: #fff; border: 3px solid var(--c);
+    box-shadow: 0 4px 0 var(--c); transition: transform .08s, box-shadow .08s;
+  }
+  a.card:active { transform: translateY(4px); box-shadow: 0 0 0 var(--c); }
+  .icon { font-size: 44px; line-height: 1; flex: none; }
+  .name { font-size: 24px; white-space: nowrap; font-weight: 700; line-height: 1.5; }
+  .name ruby { ruby-align: center; } .name ruby rt { font-size: 14px; font-weight: 400; color: #555; letter-spacing: 0; }
+  .sub { display: block; font-size: 14px; color: #777; margin-top: 2px; }
+  #err { text-align: center; color: #b00020; font-size: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">學習小天地</h1>
+  <div id="root"></div>
+  <p id="err" hidden>載入失敗，請重新整理，或請爸爸看一下。</p>
+</main>
+<script src="links.js"></script>
+<script>
+function el(tag, props, children) {
+  const n = document.createElement(tag);
+  Object.assign(n, props || {});
+  (children || []).forEach(c => n.append(c));
+  return n;
+}
+
+function rubyText(pairs) {
+  const frag = document.createDocumentFragment();
+  pairs.forEach(([ch, zy]) => {
+    frag.append(el('ruby', {}, [ch, el('rt', { textContent: zy })]));
+  });
+  return frag;
+}
+
+function renderCard(item) {
+  const name = el('span', { className: 'name' });
+  if (item.ruby) name.append(rubyText(item.ruby));
+  else name.append(item.title);
+  const text = el('span', {}, [name]);
+  if (item.sub) text.append(el('span', { className: 'sub', textContent: item.sub }));
+  return el('a', { className: 'card', href: item.url }, [
+    el('span', { className: 'icon', textContent: item.icon }),
+    text,
+  ]);
+}
+
+function renderGroup(g) {
+  const h2 = el('h2', {}, [rubyText(Array.from(g.name).map((ch, i) => [ch, g.bopomofo.split(' ')[i]]))]);
+  const sec = el('section', { id: g.id }, [h2, el('div', { className: 'grid' }, g.items.map(renderCard))]);
+  sec.style.setProperty('--c', g.color);
+  return sec;
+}
+
+try {
+  const data = window.PORTAL;
+  document.title = data.title;
+  document.getElementById('title').textContent = data.title;
+  document.getElementById('root').append(...data.groups.map(renderGroup));
+} catch (e) {
+  document.getElementById('err').hidden = false;
+}
+</script>
+</body>
+</html>

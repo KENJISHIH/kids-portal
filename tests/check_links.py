@@ -31,6 +31,9 @@ for g in data["groups"]:
         if "ruby" in it and "".join(c for c, _ in it["ruby"]) != t:
             errors.append(f"{t}：ruby 字與 title 不一致")
 
+        if "#" in it.get("url", ""):
+            errors.append(f"{t}：url 不能帶 # 後面的專屬代碼（這頁公開），改用 private: true")
+
 # 公開頁不得出現個資
 for bad in ("心心", "Ariel", "kenjishih@", "camao"):
     if bad in raw:

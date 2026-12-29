@@ -14,6 +14,8 @@
 
 頁面公開（GitHub Pages），所以 `links.js` 不放小孩名字、帳號、信箱（測試會擋）。有登入鎖的服務（跟讀機）只放網址，進去由 Cloudflare Access 擋。
 
+需要專屬連結的網站：`links.js` 只放一般網址並加 `"private": true`，專屬連結由家長在頁面最下面「家長設定」貼一次，只存在那台裝置的 localStorage。
+
 ## 啟動
 
 直接雙擊 `index.html` 就能開，不需要伺服器。
@@ -22,6 +24,8 @@
 
     python3 tests/check_links.py            # 結構檢查（https、重複、ruby 對字、個資）
     python3 tests/check_links.py --online   # 另外用 curl 檢查每個連結（Wordwall 回 403 只警告）
+
+    uv run --with playwright python tests/test_parent.py   # 家長設定（WebKit／Chromium）
 
 重做圖示：`python3 tools/make_icon.py`。
 

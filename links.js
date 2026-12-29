@@ -110,6 +110,7 @@ window.PORTAL = {
           "ruby": [["小", "ㄒㄧㄠˇ"], ["朋", "ㄆㄥˊ"], ["友", "ㄧㄡˇ"], ["學", "ㄒㄩㄝˊ"], ["習", "ㄒㄧˊ"]],
           "sub": "自然・數學・英文",
           "icon": "🐻",
+          "private": true,
           "url": "https://claude.ai/artifact/77NfqmQ2AE7QBhiAGGQiju"
         }
       ]

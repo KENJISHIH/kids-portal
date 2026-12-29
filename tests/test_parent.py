@@ -25,8 +25,13 @@ with sync_playwright() as p:
         box = pg.locator("#plink"); save = pg.get_by_role("button", name="記住"); href = lambda: card.get_attribute("href")
         assert href() == U and not box.is_visible()
         pg.locator("#parent summary").click()
-        for bad in ("", U, "https://evil.example/#kid-" + "a" * 199, U + "#x"):
+        for bad in ("", U, U + "#x"):
             box.fill(bad); save.click(); assert href() == U, bad
+        # 前面的網址寫法不同也要收（iPad 實際踩到）：只認後面的專屬代碼，一律接回固定網址
+        code = FAKE.split("#")[1]
+        for v in (U + "/#" + code, U + "?via=x#" + code, U + "%23" + code, "https://claude.ai/public/artifacts/abc#" + code, code):
+            box.fill(v); save.click(); assert href() == FAKE, v[:70]
+            pg.get_by_role("button", name="清除").click(); assert href() == U
         box.fill("給你：\n" + FAKE[:120] + "\n" + FAKE[120:]); save.click()
         assert href() == FAKE and box.input_value() == ""
         assert FAKE not in pg.locator("main").inner_text()

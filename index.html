@@ -84,9 +84,11 @@ function savedLink(item) {
     return validLink(item, v) ? v : '';
   } catch (e) { return ''; }
 }
-// 只收「同一個網址＋#專屬代碼」，貼到別的網址不會被存起來
+// 只認後面的專屬代碼（kid-代號-簽名），前面的網址一律換成 links.js 裡的，貼到別的網址也不會跑過去
+const KID = /kid-[a-z0-9]{3,12}-[0-9a-z]{150,260}/i;
 function validLink(item, v) {
-  return v.startsWith(item.url + '#') && /^[A-Za-z0-9-]{20,400}$/.test(v.slice(item.url.length + 1));
+  const m = KID.exec(v);
+  return !!m && v === item.url + '#' + m[0];
 }
 
 function renderParent(items) {
@@ -100,9 +102,9 @@ function renderParent(items) {
     const save = el('button', { type: 'button', textContent: '記住' });
     save.onclick = () => {
       // LINE 轉貼時前後可能有字，或中間被換行切斷
-      const text = input.value.replace(/\s+/g, ''), at = text.indexOf(item.url + '#');
-      const v = at < 0 ? '' : item.url + '#' + (/^[A-Za-z0-9-]*/.exec(text.slice(at + item.url.length + 1))[0]);
-      if (!validLink(item, v)) return show('❌ 這不是「' + item.title + '」的專屬連結，請整段重新貼上。');
+      const m = KID.exec(input.value.replace(/\s+/g, ''));
+      if (!m) return show('❌ 找不到專屬代碼（kid- 開頭的那一長串），可能少複製到一段，請整段重新貼上。');
+      const v = item.url + '#' + m[0].toLowerCase();
       try { localStorage.setItem(linkKey(item), v); } catch (e) { return show('❌ 這台沒辦法儲存。'); }
       input.value = ''; apply();
     };

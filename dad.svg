@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- 爸爸版的臉：自己畫的積木爸爸，不是照片 -->
+  <rect x="7" y="56" width="16" height="26" rx="8" fill="#f2b483"/><rect x="97" y="56" width="16" height="26" rx="8" fill="#f2b483"/>
+  <rect x="16" y="22" width="88" height="92" rx="26" fill="#ffcf9f"/>
+  <path d="M16 62V44Q16 14 46 14H78Q104 14 104 44V62Q96 58 95 44Q74 46 58 34Q46 46 25 45Q24 58 16 62Z" fill="#2b2350"/>
+  <rect x="34" y="6" width="20" height="12" rx="4" fill="#2b2350"/><rect x="66" y="6" width="20" height="12" rx="4" fill="#2b2350"/>
+  <path d="M34 55Q42 49 50 54M70 54Q78 49 86 55" fill="none" stroke="#2b2350" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="43" cy="67" r="6" fill="#2b2350"/><circle cx="77" cy="67" r="6" fill="#2b2350"/><circle cx="45" cy="65" r="2" fill="#fff"/><circle cx="79" cy="65" r="2" fill="#fff"/>
+  <circle cx="30" cy="80" r="7" fill="#ff9d86" opacity=".7"/><circle cx="90" cy="80" r="7" fill="#ff9d86" opacity=".7"/>
+  <path d="M43 83Q60 89 77 83Q75 102 60 102Q45 102 43 83Z" fill="#8c2430"/><path d="M45 84Q60 90 75 84L74 89Q60 94 46 89Z" fill="#fff"/>
+</svg>

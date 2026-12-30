@@ -90,7 +90,8 @@ window.PORTAL = {
           "title": "爸爸版",
           "ruby": [["爸", "ㄅㄚˋ"], ["爸", "˙ㄅㄚ"], ["版", "ㄅㄢˇ"]],
           "sub": "小朋友學習・數學自然音樂",
-          "icon": "🧱",
+          "icon": "👨",
+          "img": "dad.svg",
           "url": "https://happy.kenjishih.com.tw"
         },
         {

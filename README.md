@@ -8,7 +8,7 @@
 
 ## 增減連結
 
-只改 `links.js`，不動 `index.html`。每個連結：`title`、`icon`（emoji）、`url`（必須 https）；選填 `sub`（小字）、`ruby`（逐字注音 `[["國","ㄍㄨㄛˊ"],...]`，字要和 title 一致）。每週新增 Wordwall 就在 `english` 群組複製一筆。
+只改 `links.js`，不動 `index.html`。每個連結：`title`、`icon`（emoji）、`url`（必須 https）；選填 `sub`（小字）、`img`（同資料夾的圖檔，取代 emoji）、`ruby`（逐字注音 `[["國","ㄍㄨㄛˊ"],...]`，字要和 title 一致）。每週新增 Wordwall 就在 `english` 群組複製一筆。
 
 ## 公開頁的規則
 
